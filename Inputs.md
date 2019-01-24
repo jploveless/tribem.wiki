@@ -2,6 +2,8 @@
 
 There are required and [optional inputs](#optional-inputs) for **tribem**.
 
+### Required inputs
+
 The required input arguments for **tribem** are:
 
 `tribemx(p, d, bc)`
@@ -20,7 +22,7 @@ where `p` is a structure defining the geometry of the TDEs, `d` is an array cont
 
 `bc` should be the same dimensions as `d`, specifying whether the corresponding values of `d` are traction or slip. Specify 0 for slip and 1 for traction. For example, if an element has prescribed traction in the strike-parallel and dip-parallel directions, and prescribed slip in the element-normal direction, the elements of `bc` for that element would be `[1 1 0]`.
 
-[Optional inputs](#optional-inputs)
+### Optional inputs
 
 **tribem** allows specification of optional input arguments.
 
