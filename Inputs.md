@@ -1,5 +1,7 @@
 **tribem** will estimate the distribution of traction and/or slip on triangular dislocation elements (TDEs) that represent fault surfaces. On every element, traction or slip must be prescribed in the strike-parallel, dip-parallel, and element-normal directions. For every component of traction prescribed, the corresponding component of slip will be estimated, and vice versa. That is, if traction is prescribed in the strike-parallel and dip-parallel directions, and displacement is prescribed in the element-normal direction, **tribem** will estimate strike-slip and dip-slip, as well as element-normal traction.
 
+There are required and [optional inputs](#optional-inputs) for **tribem**.
+
 The required input arguments for **tribem** are:
 
 `tribemx(p, d, bc)`
@@ -17,3 +19,9 @@ where `p` is a structure defining the geometry of the TDEs, `d` is an array cont
 `d` can either be an n-by-3 array defining prescribed traction/slip values in the strike-parallel, dip-parallel, and element-normal directions, or a 3n-by-1 vector containing those values, with rows 1:3:end specifying strike-parallel values, 2:3:end specifying dip-parallel values, and 3:3:end containing element-normal values.
 
 `bc` should be the same dimensions as `d`, specifying whether the corresponding values of `d` are traction or slip. Specify 0 for slip and 1 for traction. For example, if an element has prescribed traction in the strike-parallel and dip-parallel directions, and prescribed slip in the element-normal direction, the elements of `bc` for that element would be `[1 1 0]`.
+
+[Optional inputs](#optional-inputs)
+
+**tribem** allows specification of optional input arguments.
+
+The two main optional input arguments allow specification of a precalculated matrix of partial derivatives that relate slip to stress and displacement, and observation coordinates at which displacement, stress, and strain should be calculated.
