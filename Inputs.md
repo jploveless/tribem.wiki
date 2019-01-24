@@ -27,3 +27,9 @@ where `p` is a structure defining the geometry of the TDEs, `d` is an array cont
 **tribem** allows specification of optional input arguments.
 
 The two main optional input arguments allow specification of a precalculated matrix of partial derivatives that relate slip to stress and displacement, and observation coordinates at which displacement, stress, and strain should be calculated.
+
+Calling:
+
+`tribemx(p, d, bc, G)`
+
+uses a precalculated partial derivative structure `G` that must contain fields `u`, `e`, and `sp` (see description of fields in [optional output arguments](outputs#optional-outputs)). The primary use of specifying `G` is to avoid calculation of the partial derivative matrices for a model in which new boundary conditions are being tested by the problem geometry remains the same. 
