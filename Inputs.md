@@ -30,6 +30,19 @@ The two main optional input arguments allow specification of a precalculated mat
 
 Calling:
 
+`tribemx(p, d, bc, obs)`
+
+where `obs` is a structure specifying observation coordinates throughout the elastic half-space, will result in calculation of stress and/or displacement at those coordinates. Coordinates should be specified in the same units as the fault geometry, `p.c`. `obs` must contain fields:
+- `x`: x-component of observation coordinates
+- `y`: y-component of observation coordinates
+- `z`: z-component of observation coordinates
+- `v`: Flag indicating which quantities should be calculated:
+   - 1 = displacement only
+   - 2 = stress only
+   - 3 = displacement and stress
+
+Calling:
+
 `tribemx(p, d, bc, G)`
 
-uses a precalculated partial derivative structure `G` that must contain fields `u`, `e`, and `sp` (see description of fields in [optional output arguments](outputs#optional-outputs)). The primary use of specifying `G` is to avoid calculation of the partial derivative matrices for a model in which new boundary conditions are being tested by the problem geometry remains the same. 
+uses a precalculated partial derivative structure `G` that must contain fields `u`, `e`, and `sp` (see description of fields in [optional output arguments](outputs#optional-outputs)). The primary use of specifying `G` is to avoid calculation of the partial derivative matrices for a model in which new boundary conditions are being tested by the problem geometry remains the same.
