@@ -18,7 +18,9 @@ if the inputs/outputs follow the stacked format.
 
 ### Optional outputs
 
-Optional output arguments include the matrices of partial derivatives used to relate fault slip to displacement, strain, stress, and traction, as well as displacement and/or stress calculated at specified observation coordinates. Calling:
+Optional output arguments include the matrices of partial derivatives used to relate fault slip to displacement, strain, stress, and traction, as well as displacement and/or stress calculated at specified observation coordinates.
+
+#### Calculations at observation coordinates
 
 `[slip, trac, o] = tribemx(p, d, bc, obs);`
 
@@ -27,10 +29,14 @@ will return structure `o`, containing fields
 - `u`: Vector of calculated displacements at specified observation coordinates
 - `s`: Vector of calculated stress tensor components at specified observation coordinates
 
-Calling:
+#### Matrix of partial derivatives
 
 `[slip, trac, G] = tribemx(p, d, bc);`
 
-will return structure `G`, containing fields
+will return structure `G`, containing fields:
 
-`u`: Matrix of partial derivatives relating fault slip to displacement (3\*nObs-by-3\*nEl)
+- `u`: Matrix of partial derivatives relating fault slip to displacement (3\*nObs-by-3\*nEl)
+- `e`: Matrix of partial derivatives relating fault slip to stress tensor components (6\*nObs-by-3\*nEl)
+- `sp`: Matrix of projected stress partial derivatives relating fault slip to the stress tensor locally projected onto element geometry, with components of shear stress parallel to strike, shear stress parallel to dip, and normal stress. For each element, these components are arranged [strike, dip, normal].
+
+As long as the problem geometry remains constant (i.e., the same elements and observation coordinates are used), `G` can be passed as an [optional input argument](inputs#pre-calculated-matrices) in a subsequent **tribem** run, for example with a different set of boundary conditions.
