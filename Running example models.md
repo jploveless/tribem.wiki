@@ -57,7 +57,7 @@ Outputs can be plotted by passing a third variable to `meshview`:
     meshview(patch.c, patch.v, slip(:, 2)); % Plot all dip slip
     meshview(patch.c, patch.v(begs(2):ends(3), :), slip(begs(2):ends(3), 2)); % Plot dip slip on Faults 2 and 3 only
 
-In addition to these element-based calculations, passing the input argument `obs` will ask **tribem** to calculate displacement and stress (because `obs.v = 3`; see [Optional inputs](#optional-inputs)) at coordinates along a cross-section through the center of the faults. We can convert the discrete observation coordinates to a grid using:
+In addition to these element-based calculations, passing the input argument `obs` will ask **tribem** to calculate displacement and stress (because `obs.v = 3`; see [Optional inputs](Inputs#optional-inputs)) at coordinates along a cross-section through the center of the faults. We can convert the discrete observation coordinates to a grid using:
 
     gridsize = [length(unique(obs.x)), length(unique(obs.z))];
     x = reshape(obs.x, gridsize);
@@ -71,4 +71,3 @@ Then, using these grids and reshaped displacement and/or stress quantities, we c
     figure
     sxy = reshape(out.s(4:6:end), gridsize); % Reshape x-y shear stress
     surf(x, y, z, sxy)
-    
